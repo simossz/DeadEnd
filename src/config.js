@@ -13,8 +13,10 @@ export const config = {
   // Obbligatorio: token del bot (DISCORD_TOKEN su FadeHost)
   token: process.env.DISCORD_TOKEN || null,
 
-  // Obbligatorio: ID del canale in cui inviare il benvenuto
-  welcomeChannelId: process.env.WELCOME_CHANNEL_ID || null,
+  // ID del canale in cui inviare il benvenuto.
+  // Fallback: canale già comunicato, così il bot parte anche senza env var.
+  welcomeChannelId:
+    process.env.WELCOME_CHANNEL_ID || '1572866802034151574',
 
   // Percorso dell'immagine WELCOME (metti la tua in assets/welcome.png)
   welcomeImagePath: path.resolve(
