@@ -13,8 +13,11 @@ import { config } from './config.js';
  * {count}      -> numero attuale di membri
  */
 export function renderWelcomeText(member, channel) {
+  // Menzione discord dell'utente che è appena entrato: <@ID> -> @nomeutente
+  const mention = member.id ? `<@${member.id}>` : member.toString();
+
   return config.welcomeMessage
-    .replaceAll('{member}', member.toString())
+    .replaceAll('{member}', mention)
     .replaceAll('{memberName}', member.user?.username ?? member.displayName)
     .replaceAll('{channel}', channel?.toString() ?? '')
     .replaceAll('{server}', member.guild?.name ?? '')
