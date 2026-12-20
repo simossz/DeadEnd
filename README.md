@@ -2,7 +2,7 @@
 
 Bot Discord con **messaggio di benvenuto personalizzato**: quando un membro entra nel server, il bot invia nel canale configurato il messaggio
 
-> Benvenuto @utente in #canale — mettiti in testa le regole e divertiti!
+> Benvenuto @utente in /mettiti in testa le regole e divertiti
 
 e allega l'immagine `assets/welcome.png` (la tua, in stile banner WELCOME).
 
@@ -36,7 +36,7 @@ npm start
 | `DISCORD_CLIENT_ID` | no | Per registrare `/welcome-test` |
 | `DISCORD_GUILD_ID` | no | Registra il comando solo in un server (più veloce) |
 
-Default: `Benvenuto {member} in {channel} — mettiti in testa le regole e divertiti!`
+Default: `Benvenuto {member} in /mettiti in testa le regole e divertiti` (`{member}` diventa la menzione di chi è entrato).
 
 ## Permessi Discord
 

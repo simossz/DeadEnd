@@ -7,7 +7,7 @@ import path from 'node:path';
  */
 const welcomeMessage =
   process.env.WELCOME_MESSAGE ||
-  'Benvenuto {member} in {channel} — mettiti in testa le regole e divertiti!';
+  'Benvenuto {member} in /mettiti in testa le regole e divertiti';
 
 export const config = {
   // Obbligatorio: token del bot (DISCORD_TOKEN su FadeHost)
