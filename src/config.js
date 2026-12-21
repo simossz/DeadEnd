@@ -27,6 +27,10 @@ export const config = {
   // {member} {memberName} {channel} {server} {count}
   welcomeMessage,
 
+  // Reazione che il bot aggiunge in automatico al messaggio di benvenuto.
+  // Lascia vuoto (WELCOME_REACTION=) per disabilitare.
+  welcomeReaction: process.env.WELCOME_REACTION ?? '🌸',
+
   // Opzionali: servono solo per il comando di test /welcome-test
   clientId: process.env.DISCORD_CLIENT_ID || null,
   guildId: process.env.DISCORD_GUILD_ID || null,

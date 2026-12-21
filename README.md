@@ -5,10 +5,12 @@ Bot Discord con **messaggio di benvenuto personalizzato**: quando un membro entr
 > Benvenuto @utente in /mettiti in testa le regole e divertiti
 
 e allega l'immagine `assets/welcome.png` (la tua, in stile banner WELCOME).
+Al messaggio inviato il bot aggiunge **in automatico una reazione 🌸**.
 
 ## Cosa fa
 
 - Ascolta `guildMemberAdd` e invia il benvenuto nel canale scelto.
+- Reagisce automaticamente al benvenuto con 🌸 (configurabile con `WELCOME_REACTION`).
 - Testo completamente configurabile con segnaposto: `{member}`, `{memberName}`, `{channel}`, `{server}`, `{count}`.
 - Allega l'immagine di benvenuto; se manca, invia solo il testo e avvisa nei log (nessun crash).
 - Comando di test `/welcome-test` per vedere subito il risultato.
@@ -33,6 +35,7 @@ npm start
 | `WELCOME_CHANNEL_ID` | sì | ID del canale testuale del benvenuto |
 | `WELCOME_IMAGE_PATH` | no | Percorso immagine (default `assets/welcome.png`) |
 | `WELCOME_MESSAGE` | no | Testo del messaggio (default sotto) |
+| `WELCOME_REACTION` | no | Reazione automatica al benvenuto (default `🌸`, vuoto = disabilitata) |
 | `DISCORD_CLIENT_ID` | no | Per registrare `/welcome-test` |
 | `DISCORD_GUILD_ID` | no | Registra il comando solo in un server (più veloce) |
 
@@ -41,10 +44,10 @@ Default: `Benvenuto {member} in /mettiti in testa le regole e divertiti` (`{memb
 ## Permessi Discord
 
 Nel Developer Portal abilita **SERVER MEMBERS INTENT** sotto Bot → Privileged Gateway Intents.
-Invita il bot con permessi di inviare messaggi e vedere i membri:
+Invita il bot con permessi di inviare messaggi, vedere i membri e **aggiungere reazioni** (serve per il 🌸 automatico):
 
 ```
-https://discord.com/oauth2/authorize?client_id=CLIENT_ID&permissions=21655647232&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=CLIENT_ID&permissions=21655647296&scope=bot%20applications.commands
 ```
 
 ## Deploy su FadeHost

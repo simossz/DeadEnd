@@ -49,7 +49,8 @@ export function buildWelcomePayload(member, channel) {
 }
 
 /**
- * Invia il messaggio di benvenuto nel canale configurato.
+ * Invia il messaggio di benvenuto nel canale configurato e aggiunge
+ * automaticamente la reazione configurata (🌸) al messaggio inviato.
  */
 export async function sendWelcome(member) {
   const channel = await member.guild.channels.fetch(config.welcomeChannelId);
@@ -60,7 +61,22 @@ export async function sendWelcome(member) {
     );
   }
 
-  return channel.send(buildWelcomePayload(member, channel));
+  const message = await channel.send(buildWelcomePayload(member, channel));
+
+  // Reagisce in automatico al messaggio appena inviato (default 🌸).
+  // Se la reazione fallisce (permessi/emoji), il benvenuto resta comunque inviato.
+  if (config.welcomeReaction) {
+    try {
+      await message.react(config.welcomeReaction);
+    } catch (error) {
+      console.warn(
+        `[welcome] Impossibile aggiungere la reazione ${config.welcomeReaction}:`,
+        error
+      );
+    }
+  }
+
+  return message;
 }
 
 /**
